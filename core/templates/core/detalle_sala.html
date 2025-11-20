@@ -1,0 +1,25 @@
+{% extends 'core/base.html' %}
+{% block content %}
+<a href="/" class="btn btn-link">&larr; Volver</a>
+<div class="card mt-3">
+    <div class="card-header">
+        <h3>{{ sala.nombre }}</h3>
+    </div>
+    <div class="card-body">
+        {% if reserva_activa %}
+            <div class="alert alert-warning">
+                <h4>Ocupada</h4>
+                <p>Usuario: {{ reserva_activa.rut_persona }}</p>
+                <p>Hasta: {{ reserva_activa.fecha_termino|date:"H:i" }}</p>
+            </div>
+        {% else %}
+            <div class="alert alert-success">Disponible para reservar por 2 horas.</div>
+            <form method="post">
+                {% csrf_token %}
+                {{ form.as_p }}
+                <button type="submit" class="btn btn-success">Confirmar Reserva</button>
+            </form>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
